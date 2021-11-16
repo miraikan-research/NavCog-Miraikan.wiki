@@ -31,13 +31,26 @@ Currently, those pages below are mentioned in Designation Specification Document
 - About Miraikan
 - About the app
 
-# Home
+# Home and Tab
+
+**Before and after logging in**
+
+![Loggin In](https://github.com/miraikan-research/Miraikan-Screenshots/blob/main/home/home_and_tab.jpeg)
 
 data: (Enum)
  
 - MenuSection 
+- TabItem
 
 # Miraikan Today
+
+**Schedule Today**
+
+![Schedule Today](https://github.com/miraikan-research/Miraikan-Screenshots/blob/main/miraikan_today/schedule_today.jpeg)
+
+**Communicator Talk**
+
+![Communicator Talk](https://github.com/miraikan-research/Miraikan-Screenshots/blob/main/miraikan_today/communicator_talk.jpeg)
 
 data: (json)
 
@@ -47,12 +60,22 @@ data: (json)
 
 # Exhibitions
 
-data: (json)
+**Descriptions for Blind Mode and General Mode for 3F**
+
+![Exhibition Navigation](https://github.com/miraikan-research/Miraikan-Screenshots/blob/main/exhibitions/exhibition_description.jpeg)
+
+**Navigation for Single and Multiple Floors**
+
+![Exhibition Navigation](https://github.com/miraikan-research/Miraikan-Screenshots/blob/main/exhibitions/exhibition_navigation.jpeg)
+
+**data**: (json)
 
 - exhibition
 - exhibition_category
 
 # Settings
+
+![Settings View](https://github.com/miraikan-research/Miraikan-Screenshots/blob/main/settings/settings.jpg)
 
 data: (enum)
 
@@ -71,4 +94,6 @@ components:
 
 # About
 
-**Note**: Only those icons for tab items are downloaded from icons8
+**icons8 license**: only the icons for tab items are downloaded from icons8.
+
+![About Miraikan and App](https://github.com/miraikan-research/Miraikan-Screenshots/blob/main/about/about_pages.jpeg)
