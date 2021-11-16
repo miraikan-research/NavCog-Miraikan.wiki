@@ -49,14 +49,14 @@
 |1615627849611|オーバルブリッジ|Oval Bridge|Miraikan 5F|
 |1616497047371|シンボルゾーン|Symbol Zone|Miraikan 1F|
 |1616507321882|インターネット物理モデル|A Hands-On Model of the Internet|Miraikan 3F|
-|1616499642047|アンドロイド 3|Android|Miraikan 3F|
+|1616499642047|アンドロイド|Android|Miraikan 3F|
 |1616588541448|ASIMO実演|ASIMO Demonstration|Miraikan 3F|
-|1616499580608|未来逆算思考 3|Backward from the Future|Miraikan 3F|
+|1616499580608|未来逆算思考|Backward from the Future|Miraikan 3F|
 |1616499576386|計算機と自然、計算機の自然|Digitally Natural - Naturally Digital|Miraikan 3F|
 |1616499509626<br/>1616499507890|ノーベルQ|Nobel Q|Miraikan 3F
 |1615627175425|ロボットとくらし|Robots in Your Life|Miraikan 3F|
 |1616499443774|アナグラのうた|Songs of ANAGURA|Miraikan 3F|
-|1616499440112|零壱庵 3F|The tearoom going from zero to one|Miraikan 3F|
+|1616499440112|零壱庵|The tearoom going from zero to one|Miraikan 3F|
 |1616507298602|ビジョナリーラボ|Visionaries Lab|Miraikan 3F|
 |1616500795144|細胞たち研究開発中|CELLS in Progress|Miraikan 5F|
 |1616499876013<br/>1616590658573|コ・スタジオ|Co-Studio|Miraikan 5F|
