@@ -9,106 +9,33 @@ The following steps are managed in this ViewController.
 There is a **ServerSelectionViewController** for NavCog3 app, but it will not be displayed for Miraikan app.
 
 The server for Miraikan is selected programmatically.
-```
-if (config.serverList == nil) { // load server list
-    NSLog(@"loading serverlist.json");
-    dispatch_async(dispatch_get_main_queue(), ^{
-        self.statusLabel.text = NSLocalizedString(@"CheckServerList", @"");
-    });
-    [[ServerConfig sharedConfig] requestServerList:^(ServerList *list) {
-        // The first (and only) server is for Miraikan
-        config.selected = list.firstObject;
-        [self checkConfig];
-        if (list) { retryCount = 0; }
-    }];
-}
-```
+
+https://github.com/miraikan-research/NavCog-Miraikan/blob/b119b4267cd9b61969a7e2ffdc2256b28c7c8acb/NavCog3/WelcomViewController.m#L107-L117
 
 ### Check for **agreement**
 
 By default for developers, agreement is agreed.
 
 The **AgreementViewController** will not show for both NavCog3 and Miraikan apps.
-```
-if (config.agreementConfig == nil) {
-    NSLog(@"check agreement");
-    dispatch_async(dispatch_get_main_queue(), ^{
-        self.statusLabel.text = NSLocalizedString(@"CheckAgreement", @"");
-    });
-    NSString *identifier = [[NavDataStore sharedDataStore] userID];
-    [[ServerConfig sharedConfig] checkAgreementForIdentifier:identifier withCompletion:^(NSDictionary* config) {
-        [self checkConfig];
-        if (config) { retryCount = 0; }
-    }];
-    return;
-}
-else {
-    BOOL agreed = [config.agreementConfig[@"agreed"] boolValue];
-    
-    if (agreed == NO) {
-        dispatch_async(dispatch_get_main_queue(), ^{
-            [self performSegueWithIdentifier:@"show_agreement" sender:self];
-        });
-        return;
-    } else {
-        NSLog(@"no check agreement");
-    }
-}
-```
+
+https://github.com/miraikan-research/NavCog-Miraikan/blob/b119b4267cd9b61969a7e2ffdc2256b28c7c8acb/NavCog3/WelcomViewController.m#L125-L136
 
 ### Server Configuration
 
-```
-if (config.selectedServerConfig == nil) {
-    NSLog(@"check server config");
-    dispatch_async(dispatch_get_main_queue(), ^{
-        self.statusLabel.text = NSLocalizedString(@"CheckServerConfig", @"");
-    });
-    [[ServerConfig sharedConfig] requestServerConfig:^(NSDictionary *config) {
-        [self checkConfig];
-        if (config) { retryCount = 0; }
-    }];
-    return;
-}
-```
-
-### Map Download
-
-This will open the **DownloadViewController** for the first launch.
-
-After downloading the maps, it will move the files to `Document` directory.
-
-```
-NSArray *files = [config checkDownloadFiles];
-if ([files count] > 0) {
-    NSLog(@"check download files");
-    dispatch_async(dispatch_get_main_queue(), ^{
-        [self performSegueWithIdentifier:@"show_download" sender:self];
-    });
-} else {
-    NSLog(@"file downloaded");
-    NSArray *files = config.downloadConfig[@"map_files"];
-    NSFileManager *fm = [NSFileManager defaultManager];
-    ...
-}
-```
+https://github.com/miraikan-research/NavCog-Miraikan/blob/b119b4267cd9b61969a7e2ffdc2256b28c7c8acb/NavCog3/WelcomViewController.m#L150-L159
 
 ### Mode Selection
 
 - **Original**: Open **InitViewController** for mode selection.
 - **Miraikan**: Managed by `SettingView` and `MiraikanController` under Miraikan app.
 
-### Open the Miraikan's Home
+### Open Miraikan's Home page
 
 Finally, put the TabController of Miraikan to the top of window.
 
 The default selected tab is `Home`.
 
-```
-TabController *vc = [[TabController alloc] init];
-UIWindow *window = UIApplication.sharedApplication.windows.firstObject;
-window.rootViewController = vc;
-```
+https://github.com/miraikan-research/NavCog-Miraikan/blob/b119b4267cd9b61969a7e2ffdc2256b28c7c8acb/NavCog3/WelcomViewController.m#L212-L215
 
 ## ViewController
 
@@ -125,31 +52,8 @@ All the operations for navigation are managed by JavaScript, which is currently 
 
 ```
 [NSTimer scheduledTimerWithTimeInterval:1 target:self selector:@selector(checkMapCenter:) userInfo:nil repeats:YES];
-...
-- (void) checkMapCenter:(NSTimer*)timer
-{
-    [_webView getCenterWithCompletion:^(HLPLocation *loc) {
-        if (loc != nil) {
-            [NavDataStore sharedDataStore].mapCenter = loc;
-            HLPLocation *cloc = [NavDataStore sharedDataStore].currentLocation;
-            if (isnan(cloc.lat) || isnan(cloc.lng)) {
-                NSDictionary *param =
-                @{
-                  @"floor": @(loc.floor),
-                  @"lat": @(loc.lat),
-                  @"lng": @(loc.lng),
-                  @"sync": @(YES)
-                  };
-                [[NSNotificationCenter defaultCenter] postNotificationName:MANUAL_LOCATION_CHANGED_NOTIFICATION object:self userInfo:param];
-                // Without iBeacon environment, the current location is the map's center point
-                isPreview = YES;
-            }
-            [self updateView];
-            [timer invalidate];
-        }
-    }];
-}
 ```
+https://github.com/miraikan-research/NavCog-Miraikan/blob/b119b4267cd9b61969a7e2ffdc2256b28c7c8acb/NavCog3/BlindViewController.m#L230-L253
 
 ### locationChanged
 
@@ -196,40 +100,8 @@ This is the function that shows the route and starts navigation.
 
 ```
 [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(destinationChanged:) name:DESTINATIONS_CHANGED_NOTIFICATION object:nil];
-...
-- (void) destinationChanged: (NSNotification*) note
-{
-    [_webView initTarget:[note userInfo][@"destinations"]];
-    
-    NavDataStore *nds = [NavDataStore sharedDataStore];
-    NavDestination *from = [NavDataStore destinationForCurrentLocation];
-    NavDestination *to = [nds destinationByID: self.destId];
-    NSUserDefaults *ud = [NSUserDefaults standardUserDefaults];
-    
-    __block NSMutableDictionary *prefs = [@{
-                            @"dist":@"500",
-                            @"preset":@"9",
-                            @"min_width":@"8",
-                            @"slope":@"9",
-                            @"road_condition":@"9",
-                            @"deff_LV":@"9",
-                            @"stairs":[ud boolForKey:@"route_use_stairs"]?@"9":@"1",
-                            @"esc":[ud boolForKey:@"route_use_escalator"]?@"9":@"1",
-                            @"elv":[ud boolForKey:@"route_use_elevator"]?@"9":@"1",
-                            @"mvw":[ud boolForKey:@"route_use_moving_walkway"]?@"9":@"1",
-                            @"tactile_paving":[ud boolForKey:@"route_tactile_paving"]?@"1":@"",
-                            } mutableCopy];
-    [[AVAudioSession sharedInstance] setCategory:AVAudioSessionCategoryPlayback
-                                     withOptions:AVAudioSessionCategoryOptionAllowBluetooth
-                                           error:nil];
-    [[AVAudioSession sharedInstance] setActive:YES error:nil];
-    [nds requestRouteFrom:from.singleId
-                       To:to._id withPreferences:prefs complete:^{
-        nds.previewMode = isPreview;
-        nds.exerciseMode = NO;
-    }];
-}
 ```
+https://github.com/miraikan-research/NavCog-Miraikan/blob/b119b4267cd9b61969a7e2ffdc2256b28c7c8acb/NavCog3/BlindViewController.m#L755-L786
 
 # NavDataStore
 
@@ -264,6 +136,7 @@ if ([setting.name isEqualToString:@"back_to_mode_selection"]) {
 
 `- (void)viewWillDisappear:(BOOL)animated`: 
 
-- Same statements as in `- (void)prepareForDealloc`
+Since the SettingViewController for NavCog3 would not be opened in Miraikan app, all those statements in `- (void)prepareForDealloc` are moved into this function.
+
 - Called when back to previous view or opening a tab item
 - Prevent TTS from repeating when starting navigation again
