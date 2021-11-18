@@ -7,6 +7,12 @@ There are two parts of components for different usage.
 
 [MiraikanController.swift]: https://github.com/miraikan-research/NavCog-Miraikan/blob/main/Miraikan/MiraikanController.swift
 
+**Overview in screenshots**
+
+![Part 1](https://github.com/miraikan-research/Miraikan-Screenshots/blob/main/components/miraikan_components.001.jpeg)
+
+![Part 2](https://github.com/miraikan-research/Miraikan-Screenshots/blob/main/components/miraikan_components.002.jpeg)
+
 ## Top level controllers
 
 ### MiraikanController:
