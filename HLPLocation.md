@@ -53,12 +53,12 @@
 |1616588541448|ASIMO実演|ASIMO Demonstration|Miraikan 3F|
 |1616499580608|未来逆算思考|Backward from the Future|Miraikan 3F|
 |1616499576386|計算機と自然、計算機の自然|Digitally Natural - Naturally Digital|Miraikan 3F|
-|1616499509626<br/>1616499507890|ノーベルQ|Nobel Q|Miraikan 3F
+|1616499507890<br/>1616499509626|ノーベルQ|Nobel Q|Miraikan 3F|
 |1615627175425|ロボットとくらし|Robots in Your Life|Miraikan 3F|
 |1616499443774|アナグラのうた|Songs of ANAGURA|Miraikan 3F|
 |1616499440112|零壱庵|The tearoom going from zero to one|Miraikan 3F|
 |1616507298602|ビジョナリーラボ|Visionaries Lab|Miraikan 3F|
-|1616500795144|細胞たち研究開発中|CELLS in Progress|Miraikan 5F|
+|1637131463094|細胞たち研究開発中|CELLS in Progress|Miraikan 5F|
 |1616499876013<br/>1616590658573|コ・スタジオ|Co-Studio|Miraikan 5F|
 |1616499943135|地球環境とわたし|Earth Environment and Me|Miraikan 5F|
 |1616590887663|"ちり"も積もれば世界をかえる|Many Small Insights = Major Discoveries|Miraikan 5F|
@@ -67,7 +67,7 @@
 |1616499860282|ともに進める医療|Promoting Medicine Together|Miraikan 5F|
 |1616499914775|ぼくとみんなとそしてきみ|Stories of One, Everyone, and You|Miraikan 5F|
 |1616500012223|加速器で探る素粒子と宇宙|Study of Elementary Particles and the Universe with a Particle Accelerator|Miraikan 5F|
-|1616499846224|こちら、国際宇宙ステーション|This is ISS, go ahead|Miraikan 5F|
+|1637131387938|こちら、国際宇宙ステーション|This is ISS, go ahead|Miraikan 5F|
 |1616500013756|ニュートリノから探る宇宙|Understanding the Universe through Neutrinos|Miraikan 5F|
 |1616500910573|ドームシアター|Dome Theater|Miraikan 6F|
 
