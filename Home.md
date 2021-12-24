@@ -31,22 +31,48 @@ When all the functions are implemented, the users can get the latest updated sch
 
 Currently, some pages are left blank, because the designation is not decided.
 
-Here are the pages available now:
+Here is an overview of Miraikan.
 
-**Home**
+### UI
 
-**Special Exhibitions**: WebView available
+**Home**: The main part of the app for events, exhibitions, settings and navigation.
 
-**Events**: WebView available
+**Ask AI**: Opening the AI Dialog for navigation.
 
-**Miraikan Today**
+**Ask Staff / SC**: Not available yet.
 
-**Exhibitions**: Description for blind mode is only available for 3F.
+### Data
 
-**Settings**: Mode Selection is available
+**JSON on Miraikan website**: 
 
-**About Miraikan**: WebView available
+This is available for Events and Special Exhibitions. The files are available for Japanese, English, Chinese Simplified and Korean languages, but the complete details are online available in Japanese.
 
-**About the app**: license for icons is displayed
+**Local JSON**:
 
-The details about the current process are introduced in [Miraikan](https://github.com/miraikan-research/NavCog-Miraikan-Backup/wiki/Miraikan) page.
+The files are created for most of events and exhibitions. 
+
+Please check about [Data and Models](https://github.com/miraikan-research/NavCog-Miraikan/wiki/Data-and-Models) for more details.
+
+**Serverlist**:
+
+This JSON file would be read by NavCog3's server configuration functions.
+
+### Utils
+
+**static variables and functions**
+
+**singletons**
+
+**adaptors**
+
+**other tools and files**
+
+### Components
+
+**Base**: To be inherited by specific classes.
+
+**Customized**: To be used for specific designation and functions.
+
+Please refer to [Components](https://github.com/miraikan-research/NavCog-Miraikan/wiki/Components) for more details
+
+The details about the project are introduced in [Miraikan](https://github.com/miraikan-research/NavCog-Miraikan-Backup/wiki/Miraikan) page.
