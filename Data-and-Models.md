@@ -58,7 +58,9 @@
 | locations | The `floor`s and `nodeId`s for exhibitions with multiple locations | ○ |
 | counter | Mark for the Floor Map |  |
 | description | Summary of the exhibition, which is the same on the website |  |
-| blind_mode_intro | Summary of the exhibition for blind users |  |
+| blind_intro | Summary of the exhibition for visually impaired users |  |
+| blind_overview | Description of the outlook for visually impaired users |  |
+| blind_detail | Raw text details of the exhibition for visually impaired users |  |
 
 ### ExhibitionLocation (Nested model of Exhibiton)
 
