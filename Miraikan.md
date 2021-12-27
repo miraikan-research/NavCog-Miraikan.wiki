@@ -2,7 +2,7 @@
 
 ![ui_overview](https://user-images.githubusercontent.com/87963922/147447079-caba0fbd-5e74-4fd7-9cc6-02bb799c93c0.gif)
 
-__Note__
+_Note_
 
 Those UI below are designed and implemented, even just for testing.
 
@@ -84,7 +84,7 @@ For Permanent Exhibitions, it has more detailed introduction and summary about t
 
 However, the exhibiton list is slightly different than it is on server side.
 
-__The exhibitions not available on the list__
+_The exhibitions not available on the list_
 
 - Opinion Bank
 - Particles
@@ -92,7 +92,7 @@ __The exhibitions not available on the list__
 
 Those are considered to be completed in the future, and left blank on the current version.
 
-__The exhibitions not available on the server__
+_The exhibitions not available on the server_
 
 - Rocket
 
@@ -116,11 +116,11 @@ There is an icon on the top-right corner for navigation settings
 
 ### "Navigate to this exhibition" Button
 
-__The exhibition is on one specific floor__
+_The exhibition is on one specific floor_
 
 It will start navigation directly.
 
-__The exhibition is on multiple floors__
+_The exhibition is on multiple floors_
 
 It will open a floor selection view, and start navigation after selecting floor.
 
@@ -128,18 +128,27 @@ It will open a floor selection view, and start navigation after selecting floor.
 
 This view is for exhibition description TTS. It allows users to play, stop, and rollback the tracks.
 
+_Implemented in Miraikan app_
+
+- The switch in Navi Settings
+- The "Voice Guide" view
+
+_Implemented in NavCog3 `BlindViewController` / `ViewController`_
+
+- The button on bottom-right corner
+
 ### Languages
 
-__Destinations__
+_Destinations_
 
 - Title and descriptions: available in Japanese and English.
 - Descriptions for Blind Mode: only available in Japanese.
 
-__Special Exhibitions and Events__
+_Special Exhibitions and Events_
 
 - Files are available in All Languages (JA, EN, CN, KR), but only the Japanese version has complete details.
 
-__UI Languge__
+_UI Languge_
 
 - Japanese and English languages are available.
 
