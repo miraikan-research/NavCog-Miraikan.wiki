@@ -1,99 +1,152 @@
-# UI Overview
+## Miraikan UI Overview
 
-Currently, those pages below are mentioned in Designation Specification Document:
+![ui_overview](https://user-images.githubusercontent.com/87963922/147447079-caba0fbd-5e74-4fd7-9cc6-02bb799c93c0.gif)
 
-**Home**
+__Note__
 
-- Menu
-- Special Exhibitions & Events
+Those UI below are designed and implemented, even just for testing.
 
-**Miraikan Today**
+Menu items that are not implemented are showing gray color and not selectable.
 
-- Schedule for today's events
-- FloorMap for the place
-- Event details
+Tab items that not implemented are using BlankView.
 
-**Exhibitions**
+### Home
 
-- Categories
-- Exhibitions
-- Exhibition Details
-- Floor Selection for exhibitions on multiple floors
-- Navigation
+**Login**: 
 
-**Settings**
+A test page that allows users to change "isLoggedIn" status.
 
-- Mode Selection
-- Route History (not implemented yet)
+This should be implemented with real login functions that communicate with Web API in the future.
 
-**About**
+Also, a logout function should be implemented somewhere as well.
 
-- About Miraikan
-- About the app
+This one would be disappeared after logged in.
 
-# Home and Tab
+**Special Exhibitions** and **Events**: 
 
-**Before and after logging in**
+- Home: A list of exhibition / event available on that day.
+- Content: The WebView for each exhibition / event.
 
-![Loggin In](https://github.com/miraikan-research/Miraikan-Screenshots/blob/main/home/home_and_tab.jpeg)
+**Miraikan Today**:
 
-data: (Enum)
- 
-- MenuSection 
-- TabItem
+- Currently, only dummy data is available for the events on that day.
+- The list: includes times, places and event names. Floor maps and details are available for each event.
+- Local notification: this would be showing 5 minutes before the event. Tap to show the event details.
 
-# Miraikan Today
+**Permanent Exhibitions**: 
 
-**Schedule Today**
+- Level 1: List of categories, and description for each category.
+- Level 2: List of exhibitions. Descriptions for Blind mode are different to other modes.
+- Floor selection: for those exhibitions available on multiple floors.
+- Content: A WebView for each exhibition. It uses raw text for Blind mode, and the exhibition page of Miraikan for other modes.
 
-![Schedule Today](https://github.com/miraikan-research/Miraikan-Screenshots/blob/main/miraikan_today/schedule_today.jpeg)
+**Current Position**:
 
-**Communicator Talk**
+- Showing current position on map view.
+- Future plan: read out the description when getting closed to a exhibition.
 
-![Communicator Talk](https://github.com/miraikan-research/Miraikan-Screenshots/blob/main/miraikan_today/communicator_talk.jpeg)
+**Settings**:
 
-data: (json)
+- Implemented: A radio group for route mode selection
+- Future plan: displaying route history based on user profile
 
-- schedule
-- event
-- floor_map
+**About Miraikan**: A WebView that displays the about page of Miraikan website.
 
-# Exhibitions
+**About the app**: license for icons is described.
 
-**Descriptions for Blind Mode and General Mode for 3F**
+### Login
 
-![Exhibition Navigation](https://github.com/miraikan-research/Miraikan-Screenshots/blob/main/exhibitions/exhibition_description.jpeg)
+The same as "Login" in home menu, which would also be disappared after logged in.
 
-**Navigation for Single and Multiple Floors**
+### Ask AI
 
-![Exhibition Navigation](https://github.com/miraikan-research/Miraikan-Screenshots/blob/main/exhibitions/exhibition_navigation.jpeg)
+This will start AI Dialog for navigation, and start navigation when asking for a specific destination.
 
-**data**: (json)
+The dialog should be displayed automatically when tapping the tab, and mannually by tapping the button.
 
-- exhibition
-- exhibition_category
+## UI for Blind Mode
 
-# Settings
+![ui_blind](https://user-images.githubusercontent.com/87963922/147447203-1ee07e6f-8ae7-48de-a4ef-8cfa544ce110.gif)
 
-![Settings View](https://github.com/miraikan-research/Miraikan-Screenshots/blob/main/settings/settings.jpg)
+### Header Jump
 
-data: (enum)
+This function is implemented for Home and Permanent Exhibitions.
 
-- RouteMode
+For Permanent Exhibitions, it uses headers for Exhibition titles, and it is implemented into a different class than the General Mode.
 
-icons used: 
+### Accessibility Label
 
-- radio_checked, 
-- radio_unchecked
+The menu items not implemented is read as "not implemented".
 
-super class: BaseView
+### Descriptions
 
-components: 
+For Permanent Exhibitions, it has more detailed introduction and summary about the outlook for each one.
 
-- RadioButton
+However, the exhibiton list is slightly different than it is on server side.
 
-# About
+__The exhibitions not available on the list__
 
-**icons8 license**: only the icons for tab items are downloaded from icons8.
+- Opinion Bank
+- Particles
+- Geo-xxx and Oval Brigde
 
-![About Miraikan and App](https://github.com/miraikan-research/Miraikan-Screenshots/blob/main/about/about_pages.jpeg)
+Those are considered to be completed in the future, and left blank on the current version.
+
+__The exhibitions not available on the server__
+
+- Rocket
+
+Since the nodeId that managed by server side is used as the primary key for each exhibition, this exhibition would not be showing until it is available.
+
+In addition, the availability is checked on NavCog3 exhibition list.
+
+## UI For Navigation and TTS
+
+### Navi Settings
+
+![navi_setting](https://user-images.githubusercontent.com/87963922/147447589-7370dd11-9628-44ac-840e-1545f73dadc2.PNG)
+
+There is an icon on the top-right corner for navigation settings
+
+- Current Location: the latlng and floor, or "Outside of iBeacon area".
+- Preview switch: preview on/off
+- Preview Speed: speed of preview
+- Speech Speed: speed of TTS
+- Voice Guide switch: turn it on for exhibition description TTS.
+
+### "Navigate to this exhibition" Button
+
+__The exhibition is on one specific floor__
+
+It will start navigation directly.
+
+__The exhibition is on multiple floors__
+
+It will open a floor selection view, and start navigation after selecting floor.
+
+### Voice Guide
+
+This view is for exhibition description TTS. It allows users to play, stop, and rollback the tracks.
+
+### Languages
+
+__Destinations__
+
+- Title and descriptions: available in Japanese and English.
+- Descriptions for Blind Mode: only available in Japanese.
+
+__Special Exhibitions and Events__
+
+- Files are available in All Languages (JA, EN, CN, KR), but only the Japanese version has complete details.
+
+__UI Languge__
+
+- Japanese and English languages are available.
+
+
+### Icons
+
+![IMG_0264](https://user-images.githubusercontent.com/87963922/147447671-63d73e76-dba7-4390-989b-a638ed9f7348.jpeg)
+
+- TabBar Icons: from Icons8
+- Others: SF Symbol
