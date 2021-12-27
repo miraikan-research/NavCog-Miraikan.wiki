@@ -130,6 +130,6 @@ https://github.com/miraikan-research/NavCog-Miraikan/blob/93fda265d1a4feaa121719
 
 ### DefaultTTS
 
-This is implemented specifically for AI Dialog.
+The TTS class implemented specifically for AI Dialog.
 
 https://github.com/miraikan-research/NavCog-Miraikan/blob/93fda265d1a4feaa1217191e47529824149086c9/Miraikan/Utils/DefaultTTS.swift#L24
