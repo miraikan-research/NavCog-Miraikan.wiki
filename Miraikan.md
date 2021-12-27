@@ -60,6 +60,8 @@ The same as "Login" in home menu, which would also be disappared after logged in
 
 ### Ask AI
 
+![ask_ai](https://user-images.githubusercontent.com/87963922/147452554-1f899282-a7b6-465c-a5ac-80f8fbd9a26a.gif)
+
 This will start AI Dialog for navigation, and start navigation when asking for a specific destination.
 
 The dialog should be displayed automatically when tapping the tab, and mannually by tapping the button.
@@ -158,4 +160,5 @@ _UI Languge_
 ![IMG_0264](https://user-images.githubusercontent.com/87963922/147447671-63d73e76-dba7-4390-989b-a638ed9f7348.jpeg)
 
 - TabBar Icons: from Icons8
+- "Sound / Mute" button for Voice Guide: from Icons8
 - Others: SF Symbol
